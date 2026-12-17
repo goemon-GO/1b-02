@@ -1,51 +1,5 @@
 <link rel="apple-touch-icon" href="/1b-02/IMG_3533.png">
 <link rel="icon" type="image/png" href="/1b-02/IMG_3533.png">
-<!-- 右側：地図スタイル切替・市立千葉へジャンプ・UI非表示・データ入出力 -->
-            <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 bg-slate-900/90 backdrop-blur-md text-white p-1.5 rounded-2xl shadow-2xl border border-slate-700/80 max-w-full">
-                
-                <!-- 地図スタイル切替セレクタ -->
-                <div class="relative flex items-center bg-slate-800 rounded-xl border border-slate-700 px-2.5 py-1.5 min-w-0">
-                    <i class="fa-solid fa-layer-group text-sky-400 text-xs mr-1.5 shrink-0"></i>
-                    <select id="map-style-select" onchange="changeMapStyle(this.value)" class="bg-transparent text-xs font-bold text-slate-100 focus:outline-none cursor-pointer pr-1 truncate" title="地図のスタイルを切り替え">
-                        <option value="osm" class="bg-slate-800 text-white">高精細クリアマップ</option>
-                        <option value="esriStreet" class="bg-slate-800 text-white">スッキリ道路地図 (Esri)</option>
-                        <option value="esriTopo" class="bg-slate-800 text-white">地形・高低差マップ</option>
-                        <option value="satellite" class="bg-slate-800 text-white">高解像度 航空写真</option>
-                    </select>
-                </div>
-
-                <!-- 市立千葉高校へジャンプボタン -->
-                <button onclick="jumpToIchichiba()" class="bg-sky-600 hover:bg-sky-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer" title="千葉市立千葉高校へ移動">
-                    <i class="fa-solid fa-school text-sm"></i>
-                    <span>市立千葉へ</span>
-                </button>
-
-                <!-- タブ（UI）の一時非表示切替ボタン（市立千葉の右側） -->
-                <button type="button" onclick="toggleUITemporarily()" id="ui-hide-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-slate-700 cursor-pointer pointer-events-auto" title="画面上のパネルを一時的に隠す">
-                    <i id="ui-hide-icon" class="fa-solid fa-eye-slash text-amber-400 text-sm"></i>
-                    <span id="ui-hide-text">タブを隠す</span>
-                </button>
-
-                <!-- 共有・保存メニュー -->
-                <div class="flex items-center gap-1 border-l border-slate-700 pl-1 shrink-0">
-                    <button onclick="openModeModal()" id="mode-status-btn" class="bg-slate-800 hover:bg-slate-700 text-amber-400 px-2.5 py-1.5 rounded-lg text-xs font-bold transition border border-slate-700 flex items-center gap-1 cursor-pointer" title="モード切替（開発者 / 閲覧者）">
-                        <i id="mode-icon" class="fa-solid fa-user-shield text-xs"></i>
-                        <span id="mode-text">開発者</span>
-                    </button>
-                    <button onclick="openSyncModal()" id="sync-status-btn" class="bg-slate-800 hover:bg-slate-700 text-sky-400 px-2.5 py-1.5 rounded-lg text-xs font-bold transition border border-slate-700 flex items-center gap-1 cursor-pointer" title="リアルタイム共有・クラウド同期設定">
-                        <span id="sync-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-                        <span class="hidden sm:inline">自動同期</span>
-                    </button>
-                    <button onclick="exportJSON()" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 p-2 rounded-xl text-xs font-medium transition border border-slate-700 cursor-pointer" title="JSONファイルとして保存">
-                        <i class="fa-solid fa-download"></i>
-                    </button>
-                    <label class="bg-slate-800 hover:bg-slate-700 text-amber-400 p-2 rounded-xl text-xs font-medium transition border border-slate-700 cursor-pointer" title="JSONファイルを読み込む">
-                        <i class="fa-solid fa-upload"></i>
-                        <input type="file" id="import-file" accept=".json" class="hidden" onchange="importJSON(event)">
-                    </label>
-                </div>
-            </div>
-        </header>
 
 <html lang="ja">
 <head> 
@@ -159,6 +113,53 @@
     </style>
 </head>
 <body class="bg-slate-900 text-slate-800 select-none text-xs">
+
+<!-- 右側：地図スタイル切替・市立千葉へジャンプ・UI非表示・データ入出力 -->
+            <div class="pointer-events-auto flex flex-wrap items-center gap-1.5 bg-slate-900/90 backdrop-blur-md text-white p-1.5 rounded-2xl shadow-2xl border border-slate-700/80 max-w-full">
+                
+                <!-- 地図スタイル切替セレクタ -->
+                <div class="relative flex items-center bg-slate-800 rounded-xl border border-slate-700 px-2.5 py-1.5 min-w-0">
+                    <i class="fa-solid fa-layer-group text-sky-400 text-xs mr-1.5 shrink-0"></i>
+                    <select id="map-style-select" onchange="changeMapStyle(this.value)" class="bg-transparent text-xs font-bold text-slate-100 focus:outline-none cursor-pointer pr-1 truncate" title="地図のスタイルを切り替え">
+                        <option value="osm" class="bg-slate-800 text-white">高精細クリアマップ</option>
+                        <option value="esriStreet" class="bg-slate-800 text-white">スッキリ道路地図 (Esri)</option>
+                        <option value="esriTopo" class="bg-slate-800 text-white">地形・高低差マップ</option>
+                        <option value="satellite" class="bg-slate-800 text-white">高解像度 航空写真</option>
+                    </select>
+                </div>
+
+                <!-- 市立千葉高校へジャンプボタン -->
+                <button onclick="jumpToIchichiba()" class="bg-sky-600 hover:bg-sky-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm cursor-pointer" title="千葉市立千葉高校へ移動">
+                    <i class="fa-solid fa-school text-sm"></i>
+                    <span>市立千葉へ</span>
+                </button>
+
+                <!-- タブ（UI）の一時非表示切替ボタン（市立千葉の右側） -->
+                <button type="button" onclick="toggleUITemporarily()" id="ui-hide-btn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 border border-slate-700 cursor-pointer pointer-events-auto" title="画面上のパネルを一時的に隠す">
+                    <i id="ui-hide-icon" class="fa-solid fa-eye-slash text-amber-400 text-sm"></i>
+                    <span id="ui-hide-text">タブを隠す</span>
+                </button>
+
+                <!-- 共有・保存メニュー -->
+                <div class="flex items-center gap-1 border-l border-slate-700 pl-1 shrink-0">
+                    <button onclick="openModeModal()" id="mode-status-btn" class="bg-slate-800 hover:bg-slate-700 text-amber-400 px-2.5 py-1.5 rounded-lg text-xs font-bold transition border border-slate-700 flex items-center gap-1 cursor-pointer" title="モード切替（開発者 / 閲覧者）">
+                        <i id="mode-icon" class="fa-solid fa-user-shield text-xs"></i>
+                        <span id="mode-text">開発者</span>
+                    </button>
+                    <button onclick="openSyncModal()" id="sync-status-btn" class="bg-slate-800 hover:bg-slate-700 text-sky-400 px-2.5 py-1.5 rounded-lg text-xs font-bold transition border border-slate-700 flex items-center gap-1 cursor-pointer" title="リアルタイム共有・クラウド同期設定">
+                        <span id="sync-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+                        <span class="hidden sm:inline">自動同期</span>
+                    </button>
+                    <button onclick="exportJSON()" class="bg-slate-800 hover:bg-slate-700 text-emerald-400 p-2 rounded-xl text-xs font-medium transition border border-slate-700 cursor-pointer" title="JSONファイルとして保存">
+                        <i class="fa-solid fa-download"></i>
+                    </button>
+                    <label class="bg-slate-800 hover:bg-slate-700 text-amber-400 p-2 rounded-xl text-xs font-medium transition border border-slate-700 cursor-pointer" title="JSONファイルを読み込む">
+                        <i class="fa-solid fa-upload"></i>
+                        <input type="file" id="import-file" accept=".json" class="hidden" onchange="importJSON(event)">
+                    </label>
+                </div>
+            </div>
+        </header>
 
     <!-- フルスクリーン地図キャンバス -->
     <div id="map"></div>
